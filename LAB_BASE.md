@@ -8,4 +8,4 @@
 | Recorded | 2026-12-10 |
 | Previous base | `v1.29.2` (2026-11-19) |
 
-Update this file at the end of every sync (see `SYNC.md`, step 8).
+`script/lab-sync.sh --finish` updates this file at the end of every sync (see `SYNC.md`).

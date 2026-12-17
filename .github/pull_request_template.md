@@ -1,20 +1,13 @@
-## Summary
+## What and why
 
-What problem does this solve, how, and why does this change matter?
-Use "Closes #123" for each issue resolved.
-Include artifacts produced when testing: before/after screenshots, GIFs, videos, benchmarks.
+<!-- What does this change, and why? Add "Closes #123" for each issue it resolves. -->
 
-## Testing
+## How I tested it
 
-Manually test your changes; report results, mention platforms if relevant.
-How can reviewers test this easily? Include setup and steps.
+<!-- Platform(s), and steps a reviewer can follow. Before/after screenshots for visible changes. -->
 
-## Self-review
+## Checklist
 
-- [ ] I've reviewed my diff for quality, security, reliability, and performance.
-- [ ] UI changes follow the [checklist](https://zed.dev/docs/development/ui-checklist).
-- [ ] Tests cover the new or changed behavior.
-
-Release Notes:
-
-- N/A or Added/Fixed/Improved ...
+- [ ] This pull request is into `lab/main` (not upstream Zed).
+- [ ] If it changes files that come from upstream Zed, I added them to the conflict table in
+      `SYNC.md` (step 2), saying what to keep when upstream changes them.

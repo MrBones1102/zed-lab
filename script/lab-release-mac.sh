@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-repo="MrBones1102/zed"
+repo="MrBones1102/zed-lab"
 tag="${1:-}"
 upload=false
 if [[ "${2:-}" == "--upload" ]]; then
