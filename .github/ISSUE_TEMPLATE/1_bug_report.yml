@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+name: Report a bug
+description: Something in the lab build doesn't work, or works differently from official Zed.
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a terminal in Zed
+        2. Run htop
+        3. Scroll with the mouse wheel
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+      description: Screenshots or a short screen recording help a lot.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Lab version
+      description: The release you installed (for example `lab-v1.32.0-1`), or Zed menu > About Zed.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Does it also happen in official Zed?
+      description: Official Zed from zed.dev runs side by side with the lab build.
+      options:
+        - "Haven't checked"
+        - "Yes"
+        - "No, only in the lab build"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Logs
+      description: Optional. Run `zed: open log` from the command palette and paste the lines from around the time of the problem.
+      render: shell

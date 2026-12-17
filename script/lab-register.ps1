@@ -43,7 +43,7 @@ $AppUserModelId = 'ZedIndustries.Zed.Preview'
 $ProgIdPrefix = 'ZedPreview'
 $UninstallKeyName = 'ZedLabPreview'
 $OfficialStableUninstallKey = '{2DB0DA96-CA55-49BB-AF4F-64AF36A86712}_is1'
-$ReleasesUrl = 'https://github.com/MrBones1102/zed/releases'
+$ReleasesUrl = 'https://github.com/MrBones1102/zed-lab/releases'
 
 # File types the official installer offers "Open with" for (crates/zed/resources/windows/zed.iss).
 $Extensions = @(
@@ -303,7 +303,7 @@ $sizeKb = [int]((Get-ChildItem -LiteralPath $InstallDir -Recurse -File | Measure
 $uninstallCommand = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$selfCopy`" -Unregister"
 Set-RegValue $uninstallKey 'DisplayName' "$AppName (lab build)"
 Set-RegValue $uninstallKey 'DisplayVersion' "$version"
-Set-RegValue $uninstallKey 'Publisher' 'MrBones1102/zed lab fork'
+Set-RegValue $uninstallKey 'Publisher' 'MrBones1102/zed-lab'
 Set-RegValue $uninstallKey 'DisplayIcon' $icon
 Set-RegValue $uninstallKey 'InstallLocation' $InstallDir
 Set-RegValue $uninstallKey 'URLInfoAbout' $ReleasesUrl

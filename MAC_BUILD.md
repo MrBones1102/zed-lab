@@ -32,13 +32,13 @@ Apple menu > **About This Mac**:
    The build uses it to add the license agreement to the DMG.
 5. Get the code (a few GB):
    ```bash
-   git clone --filter=blob:none --branch lab/main https://github.com/MrBones1102/zed.git ~/zed-lab
+   git clone --filter=blob:none --branch lab/main https://github.com/MrBones1102/zed-lab.git ~/zed-lab
    ```
 
 ## 3. Build a release
 
 Replace `lab-v1.32.0-1` with the release you were asked to build (see
-https://github.com/MrBones1102/zed/releases).
+https://github.com/MrBones1102/zed-lab/releases).
 
 ```bash
 cd ~/zed-lab
@@ -75,7 +75,7 @@ If you've been given write access to the fork and have the GitHub CLI (`brew ins
 then `gh auth login`), you can attach it to the release yourself instead:
 
 ```bash
-gh release upload lab-v1.32.0-1 target/lab-release/zed-lab-v1.32.0-1-macos-aarch64.dmg --repo MrBones1102/zed
+gh release upload lab-v1.32.0-1 target/lab-release/zed-lab-v1.32.0-1-macos-aarch64.dmg --repo MrBones1102/zed-lab
 ```
 
 (Use the DMG name the build printed. Passing `--upload` to the build script does the same
