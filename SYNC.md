@@ -16,6 +16,9 @@ Build commands run in PowerShell (see step 4).
 | `sync/vX.Y.Z` | One upstream sync | Created by `script/lab-sync.sh`, merged back by pull request. |
 
 The `upstream` remote points at `zed-industries/zed`; the script adds it if it's missing.
+With that remote present, the GitHub CLI defaults to upstream Zed, so run
+`gh repo set-default MrBones1102/zed-lab` once per clone before using `gh pr` or `gh issue`
+by hand. The lab scripts always name the repo themselves.
 We follow upstream's **stable tags** (for example `v1.32.0`), not upstream `main`. Stable
 tags live on upstream's release branches, not on `main`, so merging `main` would pull in
 unreleased code.
