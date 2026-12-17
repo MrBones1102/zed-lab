@@ -61,6 +61,32 @@ Copy-Item 'target\release\zed.exe' "$staging\Zed.exe"
 Copy-Item 'target\release\cli.exe' "$staging\bin\zed.exe"
 Copy-Item 'LAB_BASE.md' "$staging\LAB_BASE.md"
 Copy-Item 'script\lab-register.ps1' "$staging\lab-register.ps1"
+
+# Without its own conpty.dll, Zed falls back to the ConPTY built into Windows 10, which
+# drops mouse-mode requests: the mouse wheel and in-app selection stop working in the terminal.
+# crates/zed/build.rs is meant to provide these files but its extraction can fail with only a
+# cargo warning, so fetch the same package here and fail loudly if anything is missing.
+$conptyUrl = Select-String -Path 'crates\zed\build.rs' -Pattern '"(https://[^"]+ConPTY[^"]+\.nupkg)"' |
+    Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value }
+if (-not $conptyUrl) { throw 'Could not find the ConPTY package URL in crates\zed\build.rs.' }
+$conptyDir = Join-Path $repoRoot 'target\lab-release\conpty'
+$conptyPackage = Join-Path $repoRoot 'target\lab-release\conpty.nupkg'
+Remove-Item -Recurse -Force $conptyDir -ErrorAction SilentlyContinue
+$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest -Uri $conptyUrl -OutFile $conptyPackage
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::ExtractToDirectory($conptyPackage, $conptyDir)
+$conptyDll = Join-Path $conptyDir 'runtimes\win-x64\native\conpty.dll'
+$openConsole = Join-Path $conptyDir 'build\native\runtimes\x64\OpenConsole.exe'
+foreach ($file in $conptyDll, $openConsole) {
+    if (-not (Test-Path $file)) { throw "The ConPTY package from $conptyUrl has no $file." }
+}
+# Same layout as the official installer (script/bundle-windows.ps1), plus a copy beside conpty.dll.
+New-Item -ItemType Directory -Force "$staging\x64" | Out-Null
+Copy-Item $conptyDll "$staging\conpty.dll"
+Copy-Item $openConsole "$staging\x64\OpenConsole.exe"
+Copy-Item $openConsole "$staging\OpenConsole.exe"
+
 Compress-Archive -Path "$staging\*" -DestinationPath $zip -Force
 Write-Output "Packaged $zip ($([math]::Round((Get-Item $zip).Length / 1MB)) MB)"
 
