@@ -1,0 +1,2 @@
+# Bash fails on CRLF line endings, which core.autocrlf=true checkouts on Windows would produce.
+lab-*.sh text eol=lf
