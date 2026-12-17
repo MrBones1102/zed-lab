@@ -9,6 +9,7 @@
 
 set -euo pipefail
 
+repo="MrBones1102/zed-lab"
 upstream_url="https://github.com/zed-industries/zed.git"
 
 # Files the lab replaces or deletes outright. When upstream changes them, the merge keeps the
@@ -101,10 +102,11 @@ start_sync() {
         if is_lab_owned "$path"; then
             if git cat-file -e "HEAD:$path" 2>/dev/null; then
                 git checkout HEAD -- "$path"
+                echo "  kept the lab's version of $path"
             else
                 git rm --quiet -f -- "$path"
+                echo "  left out upstream's $path (the lab doesn't use it)"
             fi
-            echo "  kept the lab's version of $path"
         fi
     done < <({ git diff --cached --name-only HEAD; git diff --name-only --diff-filter=U; } | sort -u)
 
@@ -121,7 +123,7 @@ start_sync() {
     conflicts=$(git diff --name-only --diff-filter=U)
     if [[ -n "$conflicts" ]]; then
         echo
-        echo "These files conflict and need fixing by hand (see the table in SYNC.md, step 3):"
+        echo "These files conflict and need fixing by hand (see the table in SYNC.md, step 2):"
         echo "$conflicts" | sed 's/^/  /'
         echo
         echo "Fix each one, 'git add' it, then 'git commit --no-edit'."
@@ -180,7 +182,9 @@ EOF
         echo "Pushed $branch. Open a pull request into lab/main on GitHub to finish."
         return
     fi
-    "$gh" pr create --base lab/main --head "$branch" --title "Sync to upstream $tag" --body "$(cat <<EOF
+    # --repo is required: with an `upstream` remote present, gh would default to opening the
+    # pull request against zed-industries/zed.
+    "$gh" pr create --repo "$repo" --base lab/main --head "$branch" --title "Sync to upstream $tag" --body "$(cat <<EOF
 Merges upstream Zed \`$tag\` into \`lab/main\` (previous base: \`$previous_tag\`).
 
 Build and acceptance checks are recorded in \`CHECKS.md\`.
