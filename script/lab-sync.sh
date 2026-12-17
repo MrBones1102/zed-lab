@@ -69,7 +69,9 @@ start_sync() {
         git config remote.upstream.promisor true
         git config remote.upstream.partialclonefilter blob:none
     fi
-    git fetch --quiet upstream --tags
+    # Only release tags: upstream moves tags like `nightly` around, and a plain --tags fetch
+    # fails as soon as one of those has moved since the last fetch.
+    git fetch --no-tags upstream '+refs/tags/v*:refs/tags/v*'
 
     if [[ -z "$tag" ]]; then
         tag=$(git tag -l 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1)
