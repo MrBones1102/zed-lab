@@ -30,7 +30,9 @@ Apple menu > **About This Mac**:
    Then close and reopen Terminal.
 4. Install Node.js (the LTS installer from https://nodejs.org, or `brew install node`).
    The build uses it to add the license agreement to the DMG.
-5. Get the code (a few GB):
+5. Install CMake, needed to build one of the Rust dependencies: `brew install cmake`
+   (install Homebrew first from https://brew.sh if you don't have it).
+6. Get the code (a few GB):
    ```bash
    git clone --filter=blob:none --branch lab/main https://github.com/MrBones1102/zed.git ~/zed-lab
    ```
