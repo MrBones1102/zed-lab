@@ -41,7 +41,7 @@ if ! git merge-base --is-ancestor "$tag_commit" HEAD; then
     echo "HEAD doesn't contain $tag. Run: git checkout lab/main && git pull" >&2
     exit 1
 fi
-changed_since_tag=$(git diff --name-only "$tag_commit" HEAD -- . ':(exclude)*.md' ':(exclude)script/lab-release*')
+changed_since_tag=$(git diff --name-only "$tag_commit" HEAD -- . ':(exclude)*.md' ':(exclude)script/lab-release*' ':(exclude)script/lab-register*')
 if [[ -n "$changed_since_tag" ]]; then
     echo "Code has changed since $tag, so this wouldn't match the release:" >&2
     echo "$changed_since_tag" >&2
